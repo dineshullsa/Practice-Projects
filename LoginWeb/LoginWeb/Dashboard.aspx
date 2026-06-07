@@ -11,6 +11,9 @@
         <div>
             <asp:Label ID="lbldashboard" runat="server" Text="welcome to new dashboard"></asp:Label>
         </div>
+        <div>
+            <asp:Label ID="lblsample" runat="server" Text="Congratulations you successfully setup the application!!"></asp:Label>
+        </div>
     </form>
 </body>
 </html>
