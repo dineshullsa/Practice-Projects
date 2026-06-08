@@ -11,8 +11,11 @@
         <div>
             <asp:Label ID="lbldashboard" runat="server" Text="welcome to new dashboard"></asp:Label>
         </div>
-        <div>
+        <div id="divsample" runat="server" style="display:none;">
             <asp:Label ID="lblsample" runat="server" Text="Congratulations you successfully setup the application!!"></asp:Label>
+        </div>
+        <div>
+            <asp:Button ID="btnsetup" runat="server" Text="setup" OnClick="btnsetup_Click"/>
         </div>
     </form>
 </body>

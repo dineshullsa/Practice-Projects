@@ -13,5 +13,10 @@ namespace LoginWeb
         {
 
         }
+
+        protected void btnsetup_Click(object sender, EventArgs e)
+        {
+            divsample.Style.Add(HtmlTextWriterStyle.Display,"block");
+        }
     }
 }
