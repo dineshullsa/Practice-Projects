@@ -60,12 +60,12 @@ namespace LoginWeb
         protected global::System.Web.UI.WebControls.Button btnsetup;
 
         /// <summary>
-        /// btnBack control.
+        /// btnback control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnBack;
+        protected global::System.Web.UI.WebControls.Button btnback;
     }
 }

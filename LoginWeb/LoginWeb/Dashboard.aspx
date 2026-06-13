@@ -14,9 +14,9 @@
         <div id="divsample" runat="server" style="display:none;">
             <asp:Label ID="lblsample" runat="server" Text="Congratulations you successfully setup the application!!"></asp:Label>
         </div>
-        <div>
+        <div style="display:flex;">
             <asp:Button ID="btnsetup" runat="server" Text="setup" OnClick="btnsetup_Click"/>
-            <asp:Button ID="btnBack" runat="server" Text="Back" OnClick="btnBack_Click" />
+            <asp:Button ID="btnback" runat="server" Text="Back" OnClick="btnback_Click"/>
         </div>
     </form>
 </body>

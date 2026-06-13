@@ -19,9 +19,9 @@ namespace LoginWeb
             divsample.Style.Add(HtmlTextWriterStyle.Display,"block");
         }
 
-        protected void btnBack_Click(object sender, EventArgs e)
+        protected void btnback_Click(object sender, EventArgs e)
         {
-            divsample.Style.Add(HtmlTextWriterStyle.Display, "none");
+            divsample.Style.Add(HtmlTextWriterStyle.Display,"none");
         }
     }
 }
