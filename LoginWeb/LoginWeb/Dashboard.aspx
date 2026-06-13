@@ -16,6 +16,7 @@
         </div>
         <div>
             <asp:Button ID="btnsetup" runat="server" Text="setup" OnClick="btnsetup_Click"/>
+            <asp:Button ID="btnBack" runat="server" Text="Back" OnClick="btnBack_Click" />
         </div>
     </form>
 </body>
