@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&amp;family=Public+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #fbfaf7; }
+  body { font-family: 'Public Sans', system-ui, sans-serif; color: #1d2b30; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #0e7490; }
+  a:hover { color: #08414f; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #0e7490; outline-offset: 1px; }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; display: flex; flex-direction: column;">
+
+  <!-- ===================== ANNOUNCEMENT TICKER ===================== -->
+  <sc-if value="{{ showTicker }}" hint-placeholder-val="{{ true }}">
+    <div style="background: #08414f; color: #d8ecf2; display: flex; align-items: center; gap: 14px; padding: 9px 20px; font-size: 13.5px;">
+      <span style="background: #f59e0b; color: #3d2800; font: 700 10.5px 'Public Sans', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 3px; flex: none;">Notice</span>
+      <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ currentAnnouncement }}</span>
+      <span style="flex: none; display: flex; gap: 6px;">
+        <button onClick="{{ prevAnnouncement }}" style="background: rgba(255,255,255,0.12); border: none; color: #d8ecf2; width: 26px; height: 26px; border-radius: 4px; cursor: pointer; font-size: 13px;">‹</button>
+        <button onClick="{{ nextAnnouncement }}" style="background: rgba(255,255,255,0.12); border: none; color: #d8ecf2; width: 26px; height: 26px; border-radius: 4px; cursor: pointer; font-size: 13px;">›</button>
+      </span>
+    </div>
+  </sc-if>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header style="background: #ffffff; border-bottom: 1px solid rgba(13,60,72,0.12); position: sticky; top: 0; z-index: 40;">
+    <div style="max-width: 1140px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+      <div onClick="{{ goHome }}" style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+        <div style="width: 46px; height: 46px; border-radius: 50%; background: #0e7490; color: #ffffff; display: grid; place-items: center; font: 700 17px 'Lora', serif; letter-spacing: 0.02em;">QM</div>
+        <div>
+          <div style="font: 700 19px 'Lora', serif; color: #08414f;">QuickMove School</div>
+          <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5b7078;">Karnataka State Board · Est. 1998</div>
+        </div>
+      </div>
+      <nav style="margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap;">
+        <sc-for list="{{ navItems }}" as="nav" hint-placeholder-count="5">
+          <button onClick="{{ nav.go }}" style="background: {{ nav.bg }}; color: {{ nav.color }}; border: none; font: 600 14px 'Public Sans', sans-serif; padding: 9px 14px; border-radius: 6px; cursor: pointer;" style-hover="background: #eef6f8;">{{ nav.label }}</button>
+        </sc-for>
+      </nav>
+    </div>
+  </header>
+
+  <main style="flex: 1;">
+
+  <!-- ===================== HOME ===================== -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Home">
+
+      <!-- HERO A: Warm & friendly -->
+      <sc-if value="{{ isHeroWarm }}" hint-placeholder-val="{{ true }}">
+        <section style="background: #faf5ec; border-bottom: 1px solid rgba(13,60,72,0.1);">
+          <div style="max-width: 1140px; margin: 0 auto; padding: 64px 20px; display: flex; gap: 48px; align-items: center; flex-wrap: wrap;">
+            <div style="flex: 1 1 420px; min-width: 300px;">
+              <div style="font: 600 12px 'Public Sans', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #b45309; margin-bottom: 14px;">Admissions open · AY 2026–27</div>
+              <h1 style="font: 600 clamp(34px, 4.5vw, 52px)/1.15 'Lora', serif; color: #08414f; margin: 0 0 18px;">A warm place to learn, grow and belong.</h1>
+              <p style="font-size: 17px; line-height: 1.65; color: #43555c; margin: 0 0 28px; max-width: 54ch;">For 28 years, QuickMove School has helped children of Bengaluru discover the joy of learning — with caring teachers, safe classrooms and a 98% SSLC pass record.</p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button onClick="{{ goAdmissions }}" style="background: #f59e0b; color: #3d2800; border: none; font: 700 15px 'Public Sans', sans-serif; padding: 14px 24px; border-radius: 8px; cursor: pointer;" style-hover="background: #d97706;">Apply for admission</button>
+                <button onClick="{{ goContact }}" style="background: transparent; color: #0e7490; border: 1.5px solid #0e7490; font: 600 15px 'Public Sans', sans-serif; padding: 14px 24px; border-radius: 8px; cursor: pointer;" style-hover="background: #eef6f8;">Book a campus visit</button>
+              </div>
+            </div>
+            <div style="flex: 1 1 380px; min-width: 280px;">
+              <div style="height: 340px; border-radius: 16px; background: repeating-linear-gradient(45deg, #efe6d4, #efe6d4 12px, #e7dcc6 12px, #e7dcc6 24px); display: grid; place-items: center; border: 1px solid rgba(13,60,72,0.1);">
+                <span style="font: 12px ui-monospace, monospace; color: #7a6b4f; background: rgba(255,255,255,0.75); padding: 6px 12px; border-radius: 5px;">photo: children in classroom</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </sc-if>
+
+      <!-- HERO B: Formal & trustworthy -->
+      <sc-if value="{{ isHeroFormal }}" hint-placeholder-val="{{ false }}">
+        <section style="background: #08414f; color: #eaf4f7; text-align: center;">
+          <div style="max-width: 820px; margin: 0 auto; padding: 76px 20px 68px;">
+            <div style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #f59e0b; margin: 0 auto 22px; display: grid; place-items: center; font: 700 24px 'Lora', serif; color: #f59e0b;">QM</div>
+            <h1 style="font: 500 clamp(32px, 4vw, 46px)/1.2 'Lora', serif; margin: 0 0 16px;">Three decades of academic excellence and character.</h1>
+            <p style="font-size: 16.5px; line-height: 1.65; color: #b9d4dc; margin: 0 auto 30px; max-width: 58ch;">QuickMove School, Bengaluru — affiliated to the Karnataka State Board — has shaped disciplined, confident learners since 1998.</p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px;">
+              <button onClick="{{ goAdmissions }}" style="background: #f59e0b; color: #3d2800; border: none; font: 700 15px 'Public Sans', sans-serif; padding: 14px 26px; border-radius: 6px; cursor: pointer;" style-hover="background: #d97706;">Admission enquiry</button>
+              <button onClick="{{ goAcademics }}" style="background: transparent; color: #eaf4f7; border: 1.5px solid rgba(234,244,247,0.5); font: 600 15px 'Public Sans', sans-serif; padding: 14px 26px; border-radius: 6px; cursor: pointer;" style-hover="border-color: #eaf4f7;">View academics</button>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 0; flex-wrap: wrap; border-top: 1px solid rgba(234,244,247,0.18); padding-top: 28px;">
+              <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+                <div style="padding: 0 30px; border-right: 1px solid rgba(234,244,247,0.18);">
+                  <div style="font: 700 30px 'Lora', serif; color: #f59e0b;">{{ st.value }}</div>
+                  <div style="font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #b9d4dc; margin-top: 4px;">{{ st.label }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+      </sc-if>
+
+      <!-- HERO C: Modern & clean -->
+      <sc-if value="{{ isHeroModern }}" hint-placeholder-val="{{ false }}">
+        <section style="background: #ffffff; border-bottom: 1px solid rgba(13,60,72,0.1);">
+          <div style="max-width: 1140px; margin: 0 auto; padding: 72px 20px 56px;">
+            <h1 style="font: 300 clamp(40px, 6vw, 72px)/1.08 'Public Sans', sans-serif; letter-spacing: -0.02em; color: #08414f; margin: 0 0 10px; max-width: 16ch;">Learning, done <span style="font: italic 500 1em 'Lora', serif; color: #0e7490;">properly</span>.</h1>
+            <div style="display: flex; gap: 40px; align-items: flex-end; flex-wrap: wrap; margin-top: 28px;">
+              <p style="flex: 1 1 380px; font-size: 16.5px; line-height: 1.65; color: #43555c; margin: 0; max-width: 52ch;">Karnataka State Board · KG to Class 10 · Bengaluru. Smart classrooms, strong fundamentals, and teachers who know every child by name.</p>
+              <div style="flex: none; display: flex; gap: 12px; flex-wrap: wrap;">
+                <button onClick="{{ goAdmissions }}" style="background: #0e7490; color: #ffffff; border: none; font: 600 15px 'Public Sans', sans-serif; padding: 14px 26px; border-radius: 999px; cursor: pointer;" style-hover="background: #08414f;">Apply now →</button>
+                <button onClick="{{ goGallery }}" style="background: transparent; color: #0e7490; border: 1.5px solid rgba(14,116,144,0.35); font: 600 15px 'Public Sans', sans-serif; padding: 14px 26px; border-radius: 999px; cursor: pointer;" style-hover="border-color: #0e7490;">See campus life</button>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: rgba(13,60,72,0.12); border: 1px solid rgba(13,60,72,0.12); border-radius: 12px; overflow: hidden; margin-top: 44px;">
+              <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+                <div style="background: #ffffff; padding: 20px 22px;">
+                  <div style="font: 600 26px 'Public Sans', sans-serif; letter-spacing: -0.01em; color: #0e7490;">{{ st.value }}</div>
+                  <div style="font-size: 12.5px; color: #5b7078; margin-top: 3px;">{{ st.label }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+      </sc-if>
+
+      <!-- QUICK LINKS -->
+      <section style="max-width: 1140px; margin: 0 auto; padding: 52px 20px 8px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px;">
+          <sc-for list="{{ quickLinks }}" as="q" hint-placeholder-count="4">
+            <div onClick="{{ q.go }}" style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;" style-hover="border-color: #0e7490; box-shadow: 0 2px 10px rgba(8,65,79,0.08);">
+              <div style="font: 700 15.5px 'Public Sans', sans-serif; color: #08414f;">{{ q.title }}</div>
+              <div style="font-size: 13.5px; line-height: 1.5; color: #5b7078;">{{ q.desc }}</div>
+              <div style="font: 600 13px 'Public Sans', sans-serif; color: #0e7490; margin-top: 4px;">{{ q.cta }} →</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- ABOUT / TRUST -->
+      <section style="max-width: 1140px; margin: 0 auto; padding: 56px 20px; display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start;">
+        <div style="flex: 1 1 440px; min-width: 300px;">
+          <div style="font: 600 12px 'Public Sans', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #b45309; margin-bottom: 12px;">About the school</div>
+          <h2 style="font: 600 32px/1.25 'Lora', serif; color: #08414f; margin: 0 0 16px;">Trusted by Bengaluru parents since 1998.</h2>
+          <p style="font-size: 15.5px; line-height: 1.7; color: #43555c; margin: 0 0 14px;">QuickMove School is an English-medium, co-educational school affiliated to the Karnataka State Board (Reg. No. KA/BLR/1998/0421), offering Kindergarten through Class 10 (SSLC).</p>
+          <p style="font-size: 15.5px; line-height: 1.7; color: #43555c; margin: 0 0 22px;">Our vision: every child leaves us curious, confident and kind. Our mission: rigorous academics, honest values and equal attention to every learner.</p>
+          <div style="background: #eef6f8; border-radius: 10px; padding: 20px 22px; display: flex; gap: 16px; align-items: flex-start;">
+            <div style="width: 52px; height: 52px; border-radius: 50%; flex: none; background: repeating-linear-gradient(45deg, #d6e6ea, #d6e6ea 6px, #c8dde2 6px, #c8dde2 12px); display: grid; place-items: center; font: 10px ui-monospace, monospace; color: #4a6a72;">photo</div>
+            <div>
+              <p style="font: italic 400 15px/1.6 'Lora', serif; color: #244852; margin: 0 0 8px;">“A school is only as good as the attention it gives each child. That is our daily promise to you.”</p>
+              <div style="font: 600 13px 'Public Sans', sans-serif; color: #08414f;">Mrs. Sudha Raman <span style="font-weight: 400; color: #5b7078;">· Principal, M.Ed., 24 yrs experience</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="flex: 1 1 380px; min-width: 280px; display: grid; gap: 12px;">
+          <sc-for list="{{ trustPoints }}" as="t" hint-placeholder-count="4">
+            <div style="display: flex; gap: 14px; align-items: flex-start; background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; padding: 16px 18px;">
+              <div style="width: 34px; height: 34px; border-radius: 8px; flex: none; background: #eef6f8; color: #0e7490; display: grid; place-items: center; font: 700 14px 'Public Sans', sans-serif;">{{ t.mark }}</div>
+              <div>
+                <div style="font: 700 14.5px 'Public Sans', sans-serif; color: #08414f;">{{ t.title }}</div>
+                <div style="font-size: 13.5px; line-height: 1.55; color: #5b7078; margin-top: 3px;">{{ t.desc }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- FACILITIES -->
+      <section style="background: #eef6f8; border-top: 1px solid rgba(13,60,72,0.1); border-bottom: 1px solid rgba(13,60,72,0.1);">
+        <div style="max-width: 1140px; margin: 0 auto; padding: 56px 20px;">
+          <div style="font: 600 12px 'Public Sans', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #b45309; margin-bottom: 12px;">Infrastructure</div>
+          <h2 style="font: 600 32px/1.25 'Lora', serif; color: #08414f; margin: 0 0 24px;">A campus built for safe, hands-on learning.</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px;">
+            <sc-for list="{{ facilities }}" as="f" hint-placeholder-count="8">
+              <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; overflow: hidden;">
+                <div style="height: 96px; background: repeating-linear-gradient(45deg, #e3edf0, #e3edf0 10px, #d8e5e9 10px, #d8e5e9 20px); display: grid; place-items: center;">
+                  <span style="font: 10.5px ui-monospace, monospace; color: #4a6a72; background: rgba(255,255,255,0.8); padding: 3px 8px; border-radius: 4px;">photo: {{ f.slug }}</span>
+                </div>
+                <div style="padding: 12px 14px;">
+                  <div style="font: 700 14px 'Public Sans', sans-serif; color: #08414f;">{{ f.name }}</div>
+                  <div style="font-size: 12.5px; line-height: 1.5; color: #5b7078; margin-top: 2px;">{{ f.desc }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWS & EVENTS -->
+      <section style="max-width: 1140px; margin: 0 auto; padding: 56px 20px;">
+        <div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px;">
+          <h2 style="font: 600 32px/1.25 'Lora', serif; color: #08414f; margin: 0;">News &amp; events</h2>
+          <span style="font-size: 13.5px; color: #5b7078;">Academic year 2026–27</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+          <sc-for list="{{ news }}" as="n" hint-placeholder-count="3">
+            <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; padding: 18px 20px;">
+              <div style="font: 600 11.5px 'Public Sans', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #b45309;">{{ n.date }}</div>
+              <div style="font: 700 16px/1.4 'Public Sans', sans-serif; color: #08414f; margin-top: 8px;">{{ n.title }}</div>
+              <div style="font-size: 13.5px; line-height: 1.55; color: #5b7078; margin-top: 6px;">{{ n.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- GALLERY PREVIEW -->
+      <section style="max-width: 1140px; margin: 0 auto; padding: 8px 20px 64px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px;">
+          <h2 style="font: 600 32px/1.25 'Lora', serif; color: #08414f; margin: 0;">Life at QuickMove</h2>
+          <button onClick="{{ goGallery }}" style="background: none; border: none; font: 600 14px 'Public Sans', sans-serif; color: #0e7490; cursor: pointer; padding: 0;">View full gallery →</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+          <sc-for list="{{ galleryPreview }}" as="g" hint-placeholder-count="4">
+            <div onClick="{{ g.open }}" style="height: 160px; border-radius: 10px; cursor: pointer; background: repeating-linear-gradient(45deg, #e6e9df, #e6e9df 10px, #dde1d3 10px, #dde1d3 20px); display: grid; place-items: center; border: 1px solid rgba(13,60,72,0.1);" style-hover="border-color: #0e7490;">
+              <span style="font: 10.5px ui-monospace, monospace; color: #5d6a4e; background: rgba(255,255,255,0.8); padding: 3px 8px; border-radius: 4px;">photo: {{ g.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+    </div>
+  </sc-if>
+
+  <!-- ===================== ADMISSIONS ===================== -->
+  <sc-if value="{{ isAdmissions }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Admissions">
+      <section style="background: #08414f; color: #eaf4f7;">
+        <div style="max-width: 1140px; margin: 0 auto; padding: 48px 20px;">
+          <div style="font: 600 12px 'Public Sans', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #f59e0b; margin-bottom: 10px;">Admissions · AY 2026–27</div>
+          <h1 style="font: 600 clamp(30px, 4vw, 42px)/1.2 'Lora', serif; margin: 0 0 10px;">Join the QuickMove family.</h1>
+          <p style="font-size: 15.5px; line-height: 1.6; color: #b9d4dc; margin: 0; max-width: 60ch;">Admissions are open for KG to Class 9. Apply online below, or visit the school office Mon–Sat, 9 AM–1 PM.</p>
+        </div>
+      </section>
+
+      <section style="max-width: 1140px; margin: 0 auto; padding: 48px 20px 8px;">
+        <h2 style="font: 600 26px 'Lora', serif; color: #08414f; margin: 0 0 20px;">How admission works</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;">
+          <sc-for list="{{ admSteps }}" as="s" hint-placeholder-count="5">
+            <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; padding: 18px;">
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #f59e0b; color: #3d2800; display: grid; place-items: center; font: 700 14px 'Public Sans', sans-serif; margin-bottom: 10px;">{{ s.n }}</div>
+              <div style="font: 700 14.5px 'Public Sans', sans-serif; color: #08414f;">{{ s.title }}</div>
+              <div style="font-size: 13px; line-height: 1.55; color: #5b7078; margin-top: 4px;">{{ s.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="max-width: 1140px; margin: 0 auto; padding: 44px 20px 8px; display: flex; gap: 40px; flex-wrap: wrap;">
+        <div style="flex: 1 1 420px; min-width: 300px;">
+          <h2 style="font: 600 26px 'Lora', serif; color: #08414f; margin: 0 0 16px;">Age criteria &amp; key dates</h2>
+          <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
+            <div style="display: grid; grid-template-columns: 1fr 1.4fr; background: #eef6f8; font: 700 12.5px 'Public Sans', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #08414f;">
+              <div style="padding: 11px 16px;">Class</div><div style="padding: 11px 16px;">Age as on 1 June 2026</div>
+            </div>
+            <sc-for list="{{ criteriaRows }}" as="r" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 1fr 1.4fr; border-top: 1px solid rgba(13,60,72,0.08); font-size: 14px; color: #43555c;">
+                <div style="padding: 11px 16px; font-weight: 600; color: #08414f;">{{ r.cls }}</div><div style="padding: 11px 16px;">{{ r.age }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: 1.4fr 1fr; background: #eef6f8; font: 700 12.5px 'Public Sans', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #08414f;">
+              <div style="padding: 11px 16px;">Milestone</div><div style="padding: 11px 16px;">Date</div>
+            </div>
+            <sc-for list="{{ dateRows }}" as="d" hint-placeholder-count="5">
+              <div style="display: grid; grid-template-columns: 1.4fr 1fr; border-top: 1px solid rgba(13,60,72,0.08); font-size: 14px; color: #43555c;">
+                <div style="padding: 11px 16px;">{{ d.what }}</div><div style="padding: 11px 16px; font-weight: 600; color: #08414f;">{{ d.when }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex: 1 1 380px; min-width: 280px;">
+          <h2 style="font: 600 26px 'Lora', serif; color: #08414f; margin: 0 0 16px;">Fees &amp; downloads</h2>
+          <div style="background: #faf5ec; border: 1px solid rgba(180,83,9,0.25); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px;">
+            <div style="font: 700 14.5px 'Public Sans', sans-serif; color: #7a4b09;">Annual fee (indicative)</div>
+            <div style="display: grid; gap: 6px; margin-top: 10px; font-size: 14px; color: #5d4a2a;">
+              <div style="display: flex; justify-content: space-between;"><span>Kindergarten</span><strong>₹ 28,000 / yr</strong></div>
+              <div style="display: flex; justify-content: space-between;"><span>Classes 1–5</span><strong>₹ 34,000 / yr</strong></div>
+              <div style="display: flex; justify-content: space-between;"><span>Classes 6–8</span><strong>₹ 38,500 / yr</strong></div>
+              <div style="display: flex; justify-content: space-between;"><span>Classes 9–10</span><strong>₹ 42,000 / yr</strong></div>
+            </div>
+            <div style="font-size: 12.5px; color: #8a7350; margin-top: 10px;">Payable in 3 terms · Sibling discount 10% · Merit scholarships available for SSLC toppers.</div>
+          </div>
+          <div style="display: grid; gap: 8px;">
+            <sc-for list="{{ downloads }}" as="dl" hint-placeholder-count="5">
+              <div style="display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 8px; padding: 12px 14px;">
+                <div style="width: 34px; height: 34px; border-radius: 6px; flex: none; background: #eef6f8; color: #0e7490; display: grid; place-items: center; font: 700 10px 'Public Sans', sans-serif;">PDF</div>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font: 600 13.5px 'Public Sans', sans-serif; color: #08414f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ dl.name }}</div>
+                  <div style="font-size: 11.5px; color: #8a99a0;">{{ dl.meta }}</div>
+                </div>
+                <button style="flex: none; background: none; border: 1px solid rgba(14,116,144,0.35); color: #0e7490; font: 600 12.5px 'Public Sans', sans-serif; padding: 7px 12px; border-radius: 6px; cursor: pointer;" style-hover="border-color: #0e7490; background: #eef6f8;">Download</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPLICATION FORM -->
+      <section style="max-width: 760px; margin: 0 auto; padding: 48px 20px 64px;">
+        <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 14px; padding: 30px; box-shadow: 0 2px 14px rgba(8,65,79,0.06);">
+          <h2 style="font: 600 26px 'Lora', serif; color: #08414f; margin: 0 0 6px;">Online application</h2>
+          <p style="font-size: 14px; color: #5b7078; margin: 0 0 24px;">Fill this in and our admissions office will call you within 2 working days.</p>
+          <sc-if value="{{ admSubmitted }}" hint-placeholder-val="{{ false }}">
+            <div style="background: #ecf7ee; border: 1px solid #9fd3aa; border-radius: 10px; padding: 22px; text-align: center;">
+              <div style="font: 700 18px 'Public Sans', sans-serif; color: #1b5e3b;">✓ Application received</div>
+              <div style="font-size: 14px; color: #3d6b4c; margin-top: 6px;">Reference no. <strong>{{ admRefNo }}</strong> — we'll call {{ admPhoneEcho }} within 2 working days.</div>
+              <button onClick="{{ resetAdmForm }}" style="margin-top: 16px; background: none; border: 1px solid #9fd3aa; color: #1b5e3b; font: 600 13px 'Public Sans', sans-serif; padding: 9px 16px; border-radius: 6px; cursor: pointer;">Submit another application</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ admNotSubmitted }}" hint-placeholder-val="{{ true }}">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <div>
+                <label style="display: block; font: 600 13px 'Public Sans', sans-serif; color: #08414f; margin-bottom: 6px;">Student's full name *</label>
+                <input name="student" value="{{ admStudent }}" onChange="{{ onAdmInput }}" placeholder="e.g. Ananya R" style="width: 100%; padding: 11px 12px; border: 1px solid rgba(13,60,72,0.25); border-radius: 7px; font: 14px 'Public Sans', sans-serif; color: #1d2b30; background: #ffffff;">
+                <div style="font-size: 12px; color: #c2410c; margin-top: 4px;">{{ admErrStudent }}</div>
+              </div>
+              <div>
+                <label style="display: block; font: 600 13px 'Public Sans', sans-serif; color: #08414f; margin-bottom: 6px;">Date of birth *</label>
+                <input name="dob" type="date" value="{{ admDob }}" onChange="{{ onAdmInput }}" style="width: 100%; padding: 10px 12px; border: 1px solid rgba(13,60,72,0.25); border-radius: 7px; font: 14px 'Public Sans', sans-serif; color: #1d2b30; background: #ffffff;">
+                <div style="font-size: 12px; color: #c2410c; margin-top: 4px;">{{ admErrDob }}</div>
+              </div>
+              <div>
+                <label style="display: block; font: 600 13px 'Public Sans', sans-serif; color: #08414f; margin-bottom: 6px;">Applying for class *</label>
+                <select name="cls" value="{{ admCls }}" onChange="{{ onAdmInput }}" style="width: 100%; padding: 11px 12px; border: 1px solid rgba(13,60,72,0.25); border-radius: 7px; font: 14px 'Public Sans', sans-serif; color: #1d2b30; background: #ffffff;">
+                  <option value="">Select class</option>
+                  <option value="LKG">LKG</option><option value="UKG">UKG</option>
+                  <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+                  <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+                  <option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option>
+                </select>
+                <div style="font-size: 12px; color: #c2410c; margin-top: 4px;">{{ admErrCls }}</div>
+              </div>
+              <div>
+                <label style="display: block; font: 600 13px 'Public Sans', sans-serif; color: #08414f; margin-bottom: 6px;">Parent / guardian name *</label>
+                <input name="parent" value="{{ admParent }}" onChange="{{ onAdmInput }}" placeholder="e.g. Ramesh Kumar" style="width: 100%; padding: 11px 12px; border: 1px solid rgba(13,60,72,0.25); border-radius: 7px; font: 14px 'Public Sans', sans-serif; color: #1d2b30; background: #ffffff;">
+                <div style="font-size: 12px; color: #c2410c; margin-top: 4px;">{{ admErrParent }}</div>
+              </div>
+              <div>
+                <label style="display: block; font: 600 13px 'Public Sans', sans-serif; color: #08414f; margin-bottom: 6px;">Mobile number *</label>
+                <input name="phone" value="{{ admPhone }}" onChange="{{ onAdmInput }}" placeholder="10-digit mobile" style="width: 100%; padding: 11px 12px; border: 1px solid rgba(13,60,72,0.25); border-radius: 7px; font: 14px 'Public Sans', sans-serif; color: #1d2b30; background: #ffffff;">
+                <div style="font-size: 12px; color: #c2410c; margin-top: 4px;">{{ admErrPhone }}</div>
+              </div>
+              <div>
+                <label style="display: block; font: 600 13px 'Public Sans', sans-serif; color: #08414f; margin-bottom: 6px;">Email (optional)</label>
+                <input name="email" value="{{ admEmail }}" onChange="{{ onAdmInput }}" placeholder="you@example.com" style="width: 100%; padding: 11px 12px; border: 1px solid rgba(13,60,72,0.25); border-radius: 7px; font: 14px 'Public Sans', sans-serif; color: #1d2b30; background: #ffffff;">
+                <div style="font-size: 12px; color: #c2410c; margin-top: 4px;">{{ admErrEmail }}</div>
+              </div>
+            </div>
+            <button onClick="{{ submitAdmForm }}" style="margin-top: 22px; width: 100%; background: #f59e0b; color: #3d2800; border: none; font: 700 15.5px 'Public Sans', sans-serif; padding: 15px; border-radius: 8px; cursor: pointer;" style-hover="background: #d97706;">Submit application</button>
+          </sc-if>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <!-- ===================== ACADEMICS ===================== -->
+  <sc-if value="{{ isAcademics }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Academics">
+      <section style="background: #eef6f8; border-bottom: 1px solid rgba(13,60,72,0.1);">
+        <div style="max-width: 1140px; margin: 0 auto; padding: 48px 20px;">
+          <div style="font: 600 12px 'Public Sans', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #b45309; margin-bottom: 10px;">Academics</div>
+          <h1 style="font: 600 clamp(30px, 4vw, 42px)/1.2 'Lora', serif; color: #08414f; margin: 0 0 10px;">Strong fundamentals, state syllabus, smart teaching.</h1>
+          <p style="font-size: 15.5px; line-height: 1.6; color: #43555c; margin: 0; max-width: 62ch;">English medium · Kannada &amp; Hindi as second/third languages · Karnataka State Board syllabus, KG to Class 10 (SSLC).</p>
+        </div>
+      </section>
+
+      <section style="max-width: 1140px; margin: 0 auto; padding: 48px 20px 8px;">
+        <h2 style="font: 600 26px 'Lora', serif; color: #08414f; margin: 0 0 20px;">Sections &amp; subjects</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+          <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
+            <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; padding: 20px;">
+              <div style="font: 600 11.5px 'Public Sans', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #b45309;">{{ sec.range }}</div>
+              <div style="font: 700 17px 'Public Sans', sans-serif; color: #08414f; margin-top: 6px;">{{ sec.name }}</div>
+              <div style="font-size: 13.5px; line-height: 1.6; color: #5b7078; margin-top: 8px;">{{ sec.subjects }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="max-width: 1140px; margin: 0 auto; padding: 44px 20px 8px; display: flex; gap: 40px; flex-wrap: wrap;">
+        <div style="flex: 1 1 420px; min-width: 300px;">
+          <h2 style="font: 600 26px 'Lora', serif; color: #08414f; margin: 0 0 16px;">Academic calendar 2026–27</h2>
+          <div style="display: grid; gap: 8px;">
+            <sc-for list="{{ calendar }}" as="c" hint-placeholder-count="6">
+              <div style="display: flex; gap: 14px; align-items: center; background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 8px; padding: 12px 14px;">
+                <div style="flex: none; width: 92px; font: 700 12.5px 'Public Sans', sans-serif; color: #0e7490;">{{ c.date }}</div>
+                <div style="font-size: 14px; color: #43555c;">{{ c.event }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex: 1 1 420px; min-width: 300px;">
+          <h2 style="font: 600 26px 'Lora', serif; color: #08414f; margin: 0 0 16px;">Examination schedule</h2>
+          <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; overflow: hidden; margin-bottom: 18px;">
+            <div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; background: #eef6f8; font: 700 12.5px 'Public Sans', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #08414f;">
+              <div style="padding: 11px 16px;">Examination</div><div style="padding: 11px 16px;">Classes</div><div style="padding: 11px 16px;">Dates</div>
+            </div>
+            <sc-for list="{{ examRows }}" as="e" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-top: 1px solid rgba(13,60,72,0.08); font-size: 13.5px; color: #43555c;">
+                <div style="padding: 11px 16px; font-weight: 600; color: #08414f;">{{ e.name }}</div><div style="padding: 11px 16px;">{{ e.cls }}</div><div style="padding: 11px 16px;">{{ e.dates }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background: #faf5ec; border: 1px solid rgba(180,83,9,0.25); border-radius: 10px; padding: 16px 18px;">
+            <div style="font: 700 14px 'Public Sans', sans-serif; color: #7a4b09;">School timings</div>
+            <div style="font-size: 13.5px; line-height: 1.7; color: #5d4a2a; margin-top: 6px;">KG: 9:00 AM – 12:30 PM · Classes 1–5: 8:45 AM – 3:15 PM · Classes 6–10: 8:30 AM – 3:45 PM · Office: Mon–Sat 9 AM – 1 PM</div>
+          </div>
+        </div>
+      </section>
+
+      <section style="max-width: 1140px; margin: 0 auto; padding: 44px 20px 64px;">
+        <h2 style="font: 600 26px 'Lora', serif; color: #08414f; margin: 0 0 6px;">Our results speak</h2>
+        <p style="font-size: 14.5px; color: #5b7078; margin: 0 0 20px;">SSLC (Class 10) board examination performance, last four years.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px;">
+          <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+            <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; padding: 18px 20px;">
+              <div style="font: 600 12px 'Public Sans', sans-serif; color: #8a99a0;">{{ r.year }}</div>
+              <div style="font: 700 30px 'Lora', serif; color: #0e7490; margin-top: 4px;">{{ r.pass }}</div>
+              <div style="font-size: 12.5px; color: #5b7078; margin-top: 4px;">{{ r.note }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <!-- ===================== GALLERY ===================== -->
+  <sc-if value="{{ isGallery }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Gallery">
+      <section style="max-width: 1140px; margin: 0 auto; padding: 48px 20px 64px;">
+        <div style="font: 600 12px 'Public Sans', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #b45309; margin-bottom: 10px;">Gallery</div>
+        <h1 style="font: 600 clamp(30px, 4vw, 42px)/1.2 'Lora', serif; color: #08414f; margin: 0 0 10px;">Moments from an active campus.</h1>
+        <p style="font-size: 15px; color: #5b7078; margin: 0 0 24px;">Click any photo to view it larger. Replace these placeholders with real school photographs.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;">
+          <sc-for list="{{ galleryFilters }}" as="gf" hint-placeholder-count="6">
+            <button onClick="{{ gf.pick }}" style="background: {{ gf.bg }}; color: {{ gf.color }}; border: 1px solid {{ gf.border }}; font: 600 13px 'Public Sans', sans-serif; padding: 8px 15px; border-radius: 999px; cursor: pointer;">{{ gf.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px;">
+          <sc-for list="{{ galleryItems }}" as="g" hint-placeholder-count="9">
+            <div onClick="{{ g.open }}" style="border-radius: 10px; overflow: hidden; cursor: pointer; border: 1px solid rgba(13,60,72,0.12); background: #ffffff;" style-hover="border-color: #0e7490; box-shadow: 0 2px 12px rgba(8,65,79,0.1);">
+              <div style="height: 170px; background: repeating-linear-gradient(45deg, {{ g.c1 }}, {{ g.c1 }} 10px, {{ g.c2 }} 10px, {{ g.c2 }} 20px); display: grid; place-items: center;">
+                <span style="font: 10.5px ui-monospace, monospace; color: #4a6a72; background: rgba(255,255,255,0.85); padding: 3px 8px; border-radius: 4px;">photo: {{ g.label }}</span>
+              </div>
+              <div style="padding: 11px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                <div style="font: 600 13.5px 'Public Sans', sans-serif; color: #08414f;">{{ g.caption }}</div>
+                <div style="font-size: 11.5px; color: #8a99a0; flex: none;">{{ g.cat }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <!-- ===================== CONTACT ===================== -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Contact">
+      <section style="max-width: 1140px; margin: 0 auto; padding: 48px 20px 64px;">
+        <div style="font: 600 12px 'Public Sans', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #b45309; margin-bottom: 10px;">Contact us</div>
+        <h1 style="font: 600 clamp(30px, 4vw, 42px)/1.2 'Lora', serif; color: #08414f; margin: 0 0 24px;">We'd love to show you around.</h1>
+        <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+          <div style="flex: 1 1 400px; min-width: 300px;">
+            <div style="display: grid; gap: 12px; margin-bottom: 22px;">
+              <sc-for list="{{ contactRows }}" as="cr" hint-placeholder-count="4">
+                <div style="display: flex; gap: 14px; align-items: flex-start; background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 10px; padding: 15px 18px;">
+                  <div style="flex: none; font: 700 11px 'Public Sans', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #0e7490; width: 84px; padding-top: 2px;">{{ cr.label }}</div>
+                  <div style="font-size: 14.5px; line-height: 1.6; color: #43555c;">{{ cr.value }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="height: 240px; border-radius: 12px; background: repeating-linear-gradient(45deg, #e3edf0, #e3edf0 12px, #d8e5e9 12px, #d8e5e9 24px); display: grid; place-items: center; border: 1px solid rgba(13,60,72,0.12);">
+              <span style="font: 11.5px ui-monospace, monospace; color: #4a6a72; background: rgba(255,255,255,0.85); padding: 5px 10px; border-radius: 4px;">embed: Google Maps — QuickMove School, Whitefield</span>
+            </div>
+          </div>
+          <div style="flex: 1 1 380px; min-width: 280px;">
+            <div style="background: #ffffff; border: 1px solid rgba(13,60,72,0.12); border-radius: 14px; padding: 26px; box-shadow: 0 2px 14px rgba(8,65,79,0.06);">
+              <h2 style="font: 600 22px 'Lora', serif; color: #08414f; margin: 0 0 4px;">Send an enquiry</h2>
+              <p style="font-size: 13.5px; color: #5b7078; margin: 0 0 20px;">We reply within one working day.</p>
+              <sc-if value="{{ conSubmitted }}" hint-placeholder-val="{{ false }}">
+                <div style="background: #ecf7ee; border: 1px solid #9fd3aa; border-radius: 10px; padding: 20px; text-align: center;">
+                  <div style="font: 700 16px 'Public Sans', sans-serif; color: #1b5e3b;">✓ Enquiry sent</div>
+                  <div style="font-size: 13.5px; color: #3d6b4c; margin-top: 4px;">Thank you — the school office will get back to you shortly.</div>
+                  <button onClick="{{ resetConForm }}" style="margin-top: 14px; background: none; border: 1px solid #9fd3aa; color: #1b5e3b; font: 600 12.5px 'Public Sans', sans-serif; padding: 8px 14px; border-radius: 6px; cursor: pointer;">Send another</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ conNotSubmitted }}" hint-placeholder-val="{{ true }}">
+                <div style="display: grid; gap: 14px;">
+                  <div>
+                    <label style="display: block; font: 600 13px 'Public Sans', sans-serif; color: #08414f; margin-bottom: 6px;">Your name *</label>
+                    <input name="name" value="{{ conName }}" onChange="{{ onConInput }}" placeholder="Full name" style="width: 100%; padding: 11px 12px; border: 1px solid rgba(13,60,72,0.25); border-radius: 7px; font: 14px 'Public Sans', sans-serif; color: #1d2b30; background: #ffffff;">
+                    <div style="font-size: 12px; color: #c2410c; margin-top: 4px;">{{ conErrName }}</div>
+                  </div>
+                  <div>
+                    <label style="display: block; font: 600 13px 'Public Sans', sans-serif; color: #08414f; margin-bottom: 6px;">Mobile number *</label>
+                    <input name="phone" value="{{ conPhone }}" onChange="{{ onConInput }}" placeholder="10-digit mobile" style="width: 100%; padding: 11px 12px; border: 1px solid rgba(13,60,72,0.25); border-radius: 7px; font: 14px 'Public Sans', sans-serif; color: #1d2b30; background: #ffffff;">
+                    <div style="font-size: 12px; color: #c2410c; margin-top: 4px;">{{ conErrPhone }}</div>
+                  </div>
+                  <div>
+                    <label style="display: block; font: 600 13px 'Public Sans', sans-serif; color: #08414f; margin-bottom: 6px;">Message *</label>
+                    <textarea name="message" value="{{ conMessage }}" onChange="{{ onConInput }}" rows="4" placeholder="e.g. I'd like to know about Class 3 admission…" style="width: 100%; padding: 11px 12px; border: 1px solid rgba(13,60,72,0.25); border-radius: 7px; font: 14px 'Public Sans', sans-serif; color: #1d2b30; background: #ffffff; resize: vertical;"></textarea>
+                    <div style="font-size: 12px; color: #c2410c; margin-top: 4px;">{{ conErrMessage }}</div>
+                  </div>
+                  <button onClick="{{ submitConForm }}" style="background: #0e7490; color: #ffffff; border: none; font: 700 15px 'Public Sans', sans-serif; padding: 14px; border-radius: 8px; cursor: pointer;" style-hover="background: #08414f;">Send enquiry</button>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="background: #08414f; color: #b9d4dc;">
+    <div style="max-width: 1140px; margin: 0 auto; padding: 44px 20px 30px; display: flex; gap: 40px; flex-wrap: wrap;">
+      <div style="flex: 2 1 280px; min-width: 240px;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+          <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.12); color: #ffffff; display: grid; place-items: center; font: 700 14px 'Lora', serif;">QM</div>
+          <div style="font: 700 17px 'Lora', serif; color: #ffffff;">QuickMove School</div>
+        </div>
+        <div style="font-size: 13.5px; line-height: 1.7;">No. 42, ITPL Main Road, Whitefield,<br>Bengaluru 560066, Karnataka<br>Karnataka State Board · Reg. KA/BLR/1998/0421</div>
+      </div>
+      <div style="flex: 1 1 160px;">
+        <div style="font: 700 12px 'Public Sans', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #f59e0b; margin-bottom: 12px;">Quick links</div>
+        <div style="display: grid; gap: 8px; font-size: 14px;">
+          <span onClick="{{ goAdmissions }}" style="cursor: pointer; color: #d8ecf2;">Admissions</span>
+          <span onClick="{{ goAcademics }}" style="cursor: pointer; color: #d8ecf2;">Academics</span>
+          <span onClick="{{ goGallery }}" style="cursor: pointer; color: #d8ecf2;">Gallery</span>
+          <span onClick="{{ goContact }}" style="cursor: pointer; color: #d8ecf2;">Contact</span>
+        </div>
+      </div>
+      <div style="flex: 1 1 200px;">
+        <div style="font: 700 12px 'Public Sans', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #f59e0b; margin-bottom: 12px;">Get in touch</div>
+        <div style="display: grid; gap: 8px; font-size: 14px; color: #d8ecf2;">
+          <span>080-2845 1234 · 98450 67890</span>
+          <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5e313838373d3b1e2f2b373d353331283b2d3d36313132703b3a2b703730">[email&#160;protected]</a></span>
+          <span>Office: Mon–Sat, 9 AM – 1 PM</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid rgba(234,244,247,0.15); text-align: center; padding: 16px 20px; font-size: 12.5px; color: #7fa3ad;">© 2026 QuickMove School, Bengaluru. All rights reserved.</div>
+  </footer>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position: fixed; inset: 0; background: rgba(4,26,32,0.82); z-index: 100; display: grid; place-items: center; padding: 24px;">
+      <div style="max-width: 860px; width: 100%;">
+        <div style="height: min(58vh, 480px); border-radius: 14px; background: repeating-linear-gradient(45deg, #e6e9df, #e6e9df 14px, #dde1d3 14px, #dde1d3 28px); display: grid; place-items: center;">
+          <span style="font: 12px ui-monospace, monospace; color: #4a6a72; background: rgba(255,255,255,0.85); padding: 6px 12px; border-radius: 5px;">photo: {{ lightboxLabel }}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; margin-top: 14px; color: #eaf4f7;">
+          <button onClick="{{ lightboxPrev }}" style="background: rgba(255,255,255,0.14); border: none; color: #ffffff; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 17px;">‹</button>
+          <div style="flex: 1;">
+            <div style="font: 600 15px 'Public Sans', sans-serif;">{{ lightboxCaption }}</div>
+            <div style="font-size: 12.5px; color: #9fc2cc;">{{ lightboxCat }} · {{ lightboxCount }}</div>
+          </div>
+          <button onClick="{{ lightboxNext }}" style="background: rgba(255,255,255,0.14); border: none; color: #ffffff; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 17px;">›</button>
+          <button onClick="{{ closeLightbox }}" style="background: #f59e0b; border: none; color: #3d2800; font: 700 13px 'Public Sans', sans-serif; padding: 10px 18px; border-radius: 999px; cursor: pointer;">Close ✕</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== HERO STYLE SWITCHER (demo only) ===================== -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="position: fixed; bottom: 18px; right: 18px; z-index: 60; background: #1d2b30; border-radius: 999px; padding: 6px; display: flex; gap: 4px; align-items: center; box-shadow: 0 4px 18px rgba(0,0,0,0.25);">
+      <span style="font: 600 10.5px 'Public Sans', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #8fa6ad; padding: 0 8px 0 10px;">Hero style</span>
+      <sc-for list="{{ heroOptions }}" as="h" hint-placeholder-count="3">
+        <button onClick="{{ h.pick }}" style="background: {{ h.bg }}; color: {{ h.color }}; border: none; font: 600 12px 'Public Sans', sans-serif; padding: 8px 13px; border-radius: 999px; cursor: pointer;">{{ h.label }}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{&quot;homeStyle&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;warm&quot;, &quot;formal&quot;, &quot;modern&quot;], &quot;default&quot;: &quot;warm&quot;, &quot;tsType&quot;: &quot;'warm' | 'formal' | 'modern'&quot;, &quot;section&quot;: &quot;Homepage&quot;}, &quot;showTicker&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Homepage&quot;}}">
+class Component extends DCLogic {
+  state = {
+    page: 'home',
+    heroStyle: null,
+    tick: 0,
+    galleryFilter: 'All',
+    lightbox: null,
+    adm: { student: '', dob: '', cls: '', parent: '', phone: '', email: '' },
+    admErrors: {},
+    admSubmitted: false,
+    admRef: '',
+    con: { name: '', phone: '', message: '' },
+    conErrors: {},
+    conSubmitted: false
+  };
+
+  componentDidMount() {
+    this._timer = setInterval(() => {
+      this.setState(s => ({ tick: s.tick + 1 }));
+    }, 4000);
+  }
+  componentWillUnmount() { clearInterval(this._timer); }
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.page !== this.state.page) window.scrollTo(0, 0);
+  }
+
+  announcements = [
+    'Admissions open for Academic Year 2026–27 — apply online or visit the school office.',
+    'SSLC preparatory exam timetable published — see Academics page.',
+    'Annual Day celebrations on 14 August — parents are warmly invited.',
+    'Term 1 fee due date: 15 July 2026. Pay at the office, Mon–Sat 9 AM–1 PM.',
+    'School reopens for AY 2026–27 on Monday, 1 June.'
+  ];
+
+  galleryData = [
+    { label: 'annual day stage', caption: 'Annual Day 2025', cat: 'Annual Day', c1: '#efe6d4', c2: '#e7dcc6' },
+    { label: 'prize distribution', caption: 'Prize distribution', cat: 'Annual Day', c1: '#efe6d4', c2: '#e7dcc6' },
+    { label: 'relay race', caption: 'Sports Day relay finals', cat: 'Sports Day', c1: '#e3edf0', c2: '#d8e5e9' },
+    { label: 'march past', caption: 'March past', cat: 'Sports Day', c1: '#e3edf0', c2: '#d8e5e9' },
+    { label: 'kho kho match', caption: 'Inter-house kho-kho', cat: 'Sports Day', c1: '#e3edf0', c2: '#d8e5e9' },
+    { label: 'flag hoisting', caption: 'Flag hoisting ceremony', cat: 'Independence Day', c1: '#e6e9df', c2: '#dde1d3' },
+    { label: 'patriotic dance', caption: 'Cultural programme', cat: 'Independence Day', c1: '#e6e9df', c2: '#dde1d3' },
+    { label: 'science models', caption: 'Working model exhibits', cat: 'Science Exhibition', c1: '#e9e4ef', c2: '#dfd8e8' },
+    { label: 'robotics demo', caption: 'Robotics club demo', cat: 'Science Exhibition', c1: '#e9e4ef', c2: '#dfd8e8' },
+    { label: 'museum visit', caption: 'Visit to Visvesvaraya Museum', cat: 'Educational Tours', c1: '#efe6d4', c2: '#e7dcc6' },
+    { label: 'farm trip', caption: 'Class 4 farm visit', cat: 'Educational Tours', c1: '#e6e9df', c2: '#dde1d3' },
+    { label: 'dance recital', caption: 'Kannada Rajyotsava dance', cat: 'Cultural', c1: '#e9e4ef', c2: '#dfd8e8' }
+  ];
+
+  nav(page) { this.setState({ page }); }
+
+  validateAdm() {
+    const f = this.state.adm, e = {};
+    if (!f.student.trim()) e.student = 'Please enter the student\u2019s name.';
+    if (!f.dob) e.dob = 'Please select the date of birth.';
+    if (!f.cls) e.cls = 'Please choose a class.';
+    if (!f.parent.trim()) e.parent = 'Please enter the parent\u2019s name.';
+    if (!/^[6-9]\d{9}$/.test(f.phone.replace(/\s/g, ''))) e.phone = 'Enter a valid 10-digit Indian mobile number.';
+    if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'That email doesn\u2019t look right.';
+    return e;
+  }
+
+  validateCon() {
+    const f = this.state.con, e = {};
+    if (!f.name.trim()) e.name = 'Please enter your name.';
+    if (!/^[6-9]\d{9}$/.test(f.phone.replace(/\s/g, ''))) e.phone = 'Enter a valid 10-digit mobile number.';
+    if (!f.message.trim()) e.message = 'Please write a short message.';
+    return e;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const page = s.page;
+    const heroStyle = s.heroStyle ?? this.props.homeStyle ?? 'warm';
+    const showTicker = this.props.showTicker ?? true;
+
+    const navDefs = [
+      ['Home', 'home'], ['Admissions', 'admissions'], ['Academics', 'academics'],
+      ['Gallery', 'gallery'], ['Contact', 'contact']
+    ];
+    const navItems = navDefs.map(([label, p]) => ({
+      label,
+      go: () => this.nav(p),
+      bg: page === p ? '#eef6f8' : 'transparent',
+      color: page === p ? '#0e7490' : '#43555c'
+    }));
+
+    const filters = ['All', 'Annual Day', 'Sports Day', 'Independence Day', 'Science Exhibition', 'Educational Tours', 'Cultural'];
+    const visible = this.galleryData
+      .map((g, i) => ({ ...g, _i: i }))
+      .filter(g => s.galleryFilter === 'All' || g.cat === s.galleryFilter);
+    const galleryItems = visible.map(g => ({ ...g, open: () => this.setState({ lightbox: g._i }) }));
+    const galleryFilters = filters.map(f => ({
+      label: f,
+      pick: () => this.setState({ galleryFilter: f }),
+      bg: s.galleryFilter === f ? '#0e7490' : '#ffffff',
+      color: s.galleryFilter === f ? '#ffffff' : '#43555c',
+      border: s.galleryFilter === f ? '#0e7490' : 'rgba(13,60,72,0.2)'
+    }));
+
+    const lb = s.lightbox != null ? this.galleryData[s.lightbox] : null;
+    const lbStep = (d) => {
+      const n = this.galleryData.length;
+      this.setState(st => ({ lightbox: (st.lightbox + d + n) % n }));
+    };
+
+    const heroOptions = [
+      ['Warm', 'warm'], ['Formal', 'formal'], ['Modern', 'modern']
+    ].map(([label, v]) => ({
+      label,
+      pick: () => this.setState({ heroStyle: v }),
+      bg: heroStyle === v ? '#f59e0b' : 'transparent',
+      color: heroStyle === v ? '#3d2800' : '#c6d4d9'
+    }));
+
+    return {
+      // routing
+      isHome: page === 'home', isAdmissions: page === 'admissions', isAcademics: page === 'academics',
+      isGallery: page === 'gallery', isContact: page === 'contact',
+      goHome: () => this.nav('home'), goAdmissions: () => this.nav('admissions'),
+      goAcademics: () => this.nav('academics'), goGallery: () => this.nav('gallery'),
+      goContact: () => this.nav('contact'),
+      navItems,
+
+      // ticker
+      showTicker,
+      currentAnnouncement: this.announcements[((s.tick % this.announcements.length) + this.announcements.length) % this.announcements.length],
+      prevAnnouncement: () => this.setState(st => ({ tick: st.tick - 1 })),
+      nextAnnouncement: () => this.setState(st => ({ tick: st.tick + 1 })),
+
+      // hero
+      isHeroWarm: heroStyle === 'warm', isHeroFormal: heroStyle === 'formal', isHeroModern: heroStyle === 'modern',
+      heroOptions,
+      stats: [
+        { value: '1,200+', label: 'Students' },
+        { value: '48', label: 'Qualified teachers' },
+        { value: '98%', label: 'SSLC pass, 2025' },
+        { value: '28 yrs', label: 'Serving Bengaluru' }
+      ],
+
+      quickLinks: [
+        { title: 'Admissions 2026–27', desc: 'Criteria, dates, fees and the online application form.', cta: 'Apply online', go: () => this.nav('admissions') },
+        { title: 'Academic calendar', desc: 'Term dates, holidays, exams and timetables.', cta: 'View academics', go: () => this.nav('academics') },
+        { title: 'Downloads', desc: 'Admission form, TC form, circulars, book lists.', cta: 'Get forms', go: () => this.nav('admissions') },
+        { title: 'Plan a visit', desc: 'Address, timings, map and enquiry form.', cta: 'Contact us', go: () => this.nav('contact') }
+      ],
+
+      trustPoints: [
+        { mark: '01', title: 'State Board affiliated', desc: 'Karnataka State Board, KG to Class 10 (SSLC). Reg. KA/BLR/1998/0421.' },
+        { mark: '02', title: 'Consistent results', desc: '98% SSLC pass rate in 2025; 14 students scored above 95%.' },
+        { mark: '03', title: 'Safe campus', desc: '64 CCTV cameras, GPS-tracked buses, trained lady attenders on every route.' },
+        { mark: '04', title: 'Awarded', desc: 'Best Green Campus, BBMP 2024 · District Science Fair champions, 3 years running.' }
+      ],
+
+      facilities: [
+        { name: 'Smart classrooms', slug: 'classroom', desc: '42 ventilated rooms with digital boards.' },
+        { name: 'Computer lab', slug: 'computer lab', desc: '60 systems, 1:1 access from Class 3.' },
+        { name: 'Science labs', slug: 'science lab', desc: 'Separate physics, chemistry & biology labs.' },
+        { name: 'Library', slug: 'library', desc: '12,000+ books, daily reading periods.' },
+        { name: 'Playground', slug: 'playground', desc: '2-acre field: cricket, kho-kho, athletics.' },
+        { name: 'Transport', slug: 'school bus', desc: '18 GPS-tracked buses across 40+ stops.' },
+        { name: 'CCTV security', slug: 'security', desc: '64 cameras, monitored entry & exit.' },
+        { name: 'Dining hall', slug: 'dining hall', desc: 'Hygienic mid-day meal & snacks counter.' }
+      ],
+
+      news: [
+        { date: '12 Aug 2026', title: 'Annual Day — "Kala Sangama"', desc: 'Dress rehearsals begin 8 Aug. Parents\u2019 passes will be sent via class teachers.' },
+        { date: '15 Jul 2026', title: 'Term 1 fee due date', desc: 'Pay at the school office or by bank transfer. Details on the Admissions page.' },
+        { date: '28 Jun 2026', title: 'SSLC toppers felicitated', desc: 'Fourteen students scored 95%+ in the March 2026 board examination.' }
+      ],
+
+      galleryPreview: this.galleryData.slice(0, 4).map((g, i) => ({
+        label: g.label,
+        open: () => this.setState({ page: 'gallery', lightbox: i })
+      })),
+
+      // admissions
+      admSteps: [
+        { n: '1', title: 'Enquire', desc: 'Call, visit, or submit the form below.' },
+        { n: '2', title: 'Apply', desc: 'Fill the application online or on paper.' },
+        { n: '3', title: 'Documents', desc: 'Birth certificate, Aadhaar, report card, 2 photos.' },
+        { n: '4', title: 'Interaction', desc: 'A friendly chat with the child & parents.' },
+        { n: '5', title: 'Confirm', desc: 'Pay the term fee to reserve the seat.' }
+      ],
+      criteriaRows: [
+        { cls: 'LKG', age: '3 years 10 months – 4 years 10 months' },
+        { cls: 'UKG', age: '4 years 10 months – 5 years 10 months' },
+        { cls: 'Class 1', age: '5 years 10 months and above' },
+        { cls: 'Classes 2–9', age: 'Previous class pass certificate + TC' }
+      ],
+      dateRows: [
+        { what: 'Applications open', when: '2 Jan 2026' },
+        { what: 'Campus tours (Sat)', when: 'Jan – May' },
+        { what: 'First allotment list', when: '15 Mar 2026' },
+        { what: 'Fee payment deadline', when: '31 Mar 2026' },
+        { what: 'Session begins', when: '1 Jun 2026' }
+      ],
+      downloads: [
+        { name: 'Admission application form', meta: 'PDF · 210 KB · updated Jan 2026' },
+        { name: 'Transfer certificate (TC) request', meta: 'PDF · 84 KB' },
+        { name: 'Bonafide certificate request', meta: 'PDF · 76 KB' },
+        { name: 'Book & uniform list 2026–27', meta: 'PDF · 320 KB' },
+        { name: 'Bus routes & stops', meta: 'PDF · 180 KB' }
+      ],
+
+      // admission form
+      admStudent: s.adm.student, admDob: s.adm.dob, admCls: s.adm.cls,
+      admParent: s.adm.parent, admPhone: s.adm.phone, admEmail: s.adm.email,
+      admErrStudent: s.admErrors.student, admErrDob: s.admErrors.dob, admErrCls: s.admErrors.cls,
+      admErrParent: s.admErrors.parent, admErrPhone: s.admErrors.phone, admErrEmail: s.admErrors.email,
+      admSubmitted: s.admSubmitted, admNotSubmitted: !s.admSubmitted,
+      admRefNo: s.admRef, admPhoneEcho: s.adm.phone,
+      onAdmInput: (e) => {
+        const { name, value } = e.target;
+        this.setState(st => ({ adm: { ...st.adm, [name]: value } }));
+      },
+      submitAdmForm: () => {
+        const errors = this.validateAdm();
+        if (Object.keys(errors).length) { this.setState({ admErrors: errors }); return; }
+        this.setState({ admErrors: {}, admSubmitted: true, admRef: 'QM-2026-' + Math.floor(1000 + Math.random() * 9000) });
+      },
+      resetAdmForm: () => this.setState({
+        adm: { student: '', dob: '', cls: '', parent: '', phone: '', email: '' },
+        admErrors: {}, admSubmitted: false
+      }),
+
+      // academics
+      sections: [
+        { range: 'Kindergarten', name: 'LKG & UKG', subjects: 'Play-based learning · English readiness · Numbers · Rhymes & story time · Motor skills' },
+        { range: 'Classes 1–5', name: 'Primary', subjects: 'English · Kannada · Mathematics · EVS · Computers · Art & PE' },
+        { range: 'Classes 6–8', name: 'Middle school', subjects: 'English · Kannada · Hindi · Maths · Science · Social Science · Computers' },
+        { range: 'Classes 9–10', name: 'High school (SSLC)', subjects: 'State Board syllabus · Daily remedials · Preparatory exams · Career guidance' }
+      ],
+      calendar: [
+        { date: '1 Jun', event: 'School reopens — Term 1 begins' },
+        { date: '15 Aug', event: 'Independence Day celebration' },
+        { date: '5 Sep', event: 'Teachers\u2019 Day' },
+        { date: '10–20 Oct', event: 'Dasara vacation' },
+        { date: '1 Nov', event: 'Kannada Rajyotsava programme' },
+        { date: '23 Dec–1 Jan', event: 'Winter break' },
+        { date: '26 Jan', event: 'Republic Day & Sports Day' },
+        { date: '10 Apr', event: 'Academic year ends — results day' }
+      ],
+      examRows: [
+        { name: 'Formative (FA 1–4)', cls: 'All', dates: 'Jul / Sep / Dec / Feb' },
+        { name: 'Summative 1', cls: '1–9', dates: '12–22 Oct' },
+        { name: 'Preparatory', cls: '10', dates: '18–28 Jan' },
+        { name: 'Summative 2', cls: '1–9', dates: '25 Mar–8 Apr' },
+        { name: 'SSLC Board exam', cls: '10', dates: 'As per KSEAB' }
+      ],
+      results: [
+        { year: 'SSLC 2023', pass: '94%', note: '6 distinctions above 95%' },
+        { year: 'SSLC 2024', pass: '96%', note: '9 distinctions above 95%' },
+        { year: 'SSLC 2025', pass: '98%', note: '14 distinctions above 95%' },
+        { year: 'SSLC 2026', pass: '98%', note: 'School topper: 99.2%' }
+      ],
+
+      // gallery
+      galleryFilters, galleryItems,
+      lightboxOpen: lb != null,
+      lightboxLabel: lb ? lb.label : '',
+      lightboxCaption: lb ? lb.caption : '',
+      lightboxCat: lb ? lb.cat : '',
+      lightboxCount: lb ? `Photo ${s.lightbox + 1} of ${this.galleryData.length}` : '',
+      closeLightbox: () => this.setState({ lightbox: null }),
+      lightboxPrev: (e) => { e.stopPropagation(); lbStep(-1); },
+      lightboxNext: (e) => { e.stopPropagation(); lbStep(1); },
+
+      // contact
+      contactRows: [
+        { label: 'Address', value: 'No. 42, ITPL Main Road, Whitefield, Bengaluru 560066, Karnataka' },
+        { label: 'Phone', value: 'Office: 080-2845 1234 · Admissions: 98450 67890' },
+        { label: 'Email', value: 'office@quickmoveschool.edu.in · admissions@quickmoveschool.edu.in' },
+        { label: 'Timings', value: 'School: Mon–Fri 8:30 AM–3:45 PM · Office: Mon–Sat 9 AM–1 PM' }
+      ],
+      conName: s.con.name, conPhone: s.con.phone, conMessage: s.con.message,
+      conErrName: s.conErrors.name, conErrPhone: s.conErrors.phone, conErrMessage: s.conErrors.message,
+      conSubmitted: s.conSubmitted, conNotSubmitted: !s.conSubmitted,
+      onConInput: (e) => {
+        const { name, value } = e.target;
+        this.setState(st => ({ con: { ...st.con, [name]: value } }));
+      },
+      submitConForm: () => {
+        const errors = this.validateCon();
+        if (Object.keys(errors).length) { this.setState({ conErrors: errors }); return; }
+        this.setState({ conErrors: {}, conSubmitted: true });
+      },
+      resetConForm: () => this.setState({
+        con: { name: '', phone: '', message: '' }, conErrors: {}, conSubmitted: false
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
